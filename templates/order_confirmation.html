@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="section">
+    <div class="container">
+        <div class="confirmation-card">
+            <h2>Thank you, {{ full_name }}!</h2>
+            <p>Your order has been placed successfully.</p>
+            {% if order_id %}
+                <p>Order ID: <strong>#{{ order_id }}</strong></p>
+            {% endif %}
+            <p>Total Amount: <strong>₹{{ '%.2f'|format(total) }}</strong></p>
+            <p>Payment Method: <strong>{{ payment_method }}</strong></p>
+            <div class="confirmation-actions">
+                <a href="{{ url_for('products') }}" class="btn-primary">Continue Shopping</a>
+                <a href="https://wa.me/917995274737?text=Hello%2C%20I%20have%20placed%20an%20order%20on%20SOURYA%20MASALA." target="_blank" rel="noopener" class="btn-outline">
+                    Share on WhatsApp
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+

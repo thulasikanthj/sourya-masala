@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="section">
+    <div class="container admin-container">
+        <h2>Admin Dashboard</h2>
+
+        <div class="admin-grid">
+            <div class="admin-card">
+                <h3>Add Product</h3>
+                <form action="{{ url_for('admin_add_product') }}" method="post" class="admin-form">
+                    <label>
+                        Name
+                        <input type="text" name="name" required>
+                    </label>
+                    <label>
+                        Slug
+                        <input type="text" name="slug" placeholder="e.g. chilli-powder" required>
+                    </label>
+                    <label>
+                        Base Price (₹)
+                        <input type="number" step="0.01" name="base_price" required>
+                    </label>
+                    <button type="submit" class="btn-primary full">Add Product</button>
+                </form>
+            </div>
+
+            <div class="admin-card">
+                <h3>Products</h3>
+                <div class="admin-table">
+                    <div class="admin-row admin-header">
+                        <div>Name</div>
+                        <div>Slug</div>
+                        <div>Base Price</div>
+                        <div>Update Price</div>
+                    </div>
+                    {% for p in products %}
+                        <div class="admin-row">
+                            <div>{{ p.name }}</div>
+                            <div>{{ p.slug }}</div>
+                            <div>₹{{ '%.2f'|format(p.base_price) }}</div>
+                            <div>
+                                <form action="{{ url_for('admin_edit_price', product_id=p.id) }}" method="post" class="inline-form">
+                                    <input type="number" step="0.01" name="base_price" value="{{ p.base_price }}" required>
+                                    <button type="submit" class="btn-outline small">Save</button>
+                                </form>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+
+        <div class="admin-card">
+            <h3>Recent Orders</h3>
+            <div class="admin-table">
+                <div class="admin-row admin-header">
+                    <div>ID</div>
+                    <div>Customer</div>
+                    <div>Phone</div>
+                    <div>Total</div>
+                    <div>Status</div>
+                    <div>Actions</div>
+                </div>
+                {% for o in orders %}
+                    <div class="admin-row">
+                        <div>#{{ o.id }}</div>
+                        <div>{{ o.customer_name }}</div>
+                        <div>{{ o.phone }}</div>
+                        <div>₹{{ '%.2f'|format(o.total_amount) }}</div>
+                        <div>{{ o.status }}</div>
+                        <div>
+                            {% if o.status != 'Cancelled' %}
+                                <form action="{{ url_for('admin_cancel_order', order_id=o.id) }}" method="post" class="inline-form">
+                                    <button type="submit" class="btn-outline small">Cancel</button>
+                                </form>
+                            {% endif %}
+                        </div>
+                    </div>
+                {% else %}
+                    <p>No orders yet.</p>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+

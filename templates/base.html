@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ brand_name }} - Premium Indian Spice Powders</title>
+    <meta name="description" content="SOURYA MASALA - Pure & Authentic Indian spice powders including chilli powder, turmeric powder, garam masala, sambar powder and more.">
+    <meta name="keywords" content="Indian spice powder,chilli powder,turmeric powder,garam masala,sambar powder,coriander powder,chicken masala">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-inner">
+            <div class="logo">
+                <a href="{{ url_for('home') }}">SOURYA <span>MASALA</span></a>
+            </div>
+            <nav class="nav">
+                <ul>
+                    <li><a href="{{ url_for('home') }}">Home</a></li>
+                    <li><a href="{{ url_for('products') }}">Products</a></li>
+                    <li><a href="{{ url_for('cart') }}">Cart</a></li>
+                    {% if session.get('user_id') %}
+                        <li><a href="{{ url_for('logout') }}">Logout</a></li>
+                    {% else %}
+                        <li><a href="{{ url_for('login') }}">Login</a></li>
+                    {% endif %}
+                    <li><a href="{{ url_for('contact') }}">Contact</a></li>
+                    {% if session.get('is_admin') %}
+                        <li><a href="{{ url_for('admin_dashboard') }}">Admin</a></li>
+                    {% endif %}
+                </ul>
+            </nav>
+            <div class="header-actions">
+                <form action="{{ url_for('search') }}" method="get" class="search-form">
+                    <input type="text" name="q" placeholder="Search spices..." value="{{ query|default('') }}">
+                    <button type="submit" aria-label="Search">
+                        <span class="icon-search"></span>
+                    </button>
+                </form>
+                <a class="btn-outline small" href="https://wa.me/917995274737?text=Hello%2C%20I%20want%20to%20order%20spice%20products%20from%20SOURYA%20MASALA." target="_blank" rel="noopener">
+                    WhatsApp
+                </a>
+            </div>
+            <button class="nav-toggle" aria-label="Toggle navigation">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="flash-container container">
+                    {% for category, message in messages %}
+                        <div class="flash flash-{{ category }}">{{ message }}</div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <div>
+                <h4>SOURYA MASALA</h4>
+                <p>Pure & Authentic Indian Spice Powders.</p>
+            </div>
+            <div>
+                <h5>Contact</h5>
+                <p>Phone / WhatsApp: +91 79952 74737</p>
+                <p>Email: support@souryamasala.com</p>
+            </div>
+            <div>
+                <h5>Quick Links</h5>
+                <a href="{{ url_for('products') }}">Our Products</a><br>
+                <a href="{{ url_for('cart') }}">View Cart</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© {{ brand_name }} {{ 2026 }}. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
+

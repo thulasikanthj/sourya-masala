@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="section">
+    <div class="container">
+        <div class="section-header">
+            <h2>Your Cart</h2>
+        </div>
+
+        {% if request.args.get('added') == '1' and cart_items %}
+            <div class="cart-popup-backdrop" id="cartPopup">
+                <div class="cart-popup-card">
+                    <h3>Item added to cart</h3>
+                    <p>Your selected spice has been added to the cart.</p>
+                    <button type="button" class="btn-primary small" id="cartPopupClose">OK</button>
+                </div>
+            </div>
+        {% endif %}
+
+        {% if cart_items %}
+            <div class="cart-table">
+                <div class="cart-row cart-header">
+                    <div>Product</div>
+                    <div>Weight</div>
+                    <div>Quantity</div>
+                    <div>Price</div>
+                    <div>Total</div>
+                    <div>Actions</div>
+                </div>
+                {% for item in cart_items %}
+                    <div class="cart-row">
+                        <div>{{ item.name }}</div>
+                        <div>{{ item.weight }}</div>
+                        <div>{{ item.quantity }}</div>
+                        <div>₹{{ '%.2f'|format(item.price) }}</div>
+                        <div>₹{{ '%.2f'|format(item.price * item.quantity) }}</div>
+                        <div>
+                            <form action="{{ url_for('remove_from_cart') }}" method="post">
+                                <input type="hidden" name="product_id" value="{{ item.product_id }}">
+                                <input type="hidden" name="weight" value="{{ item.weight }}">
+                                <button type="submit" class="link-button">Remove</button>
+                            </form>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+            <div class="cart-summary">
+                <h3>Cart Total: ₹{{ '%.2f'|format(total) }}</h3>
+                <div class="cart-actions">
+                    <form action="{{ url_for('cancel_order') }}" method="post">
+                        <button type="submit" class="btn-outline">Cancel Order</button>
+                    </form>
+                    <a href="{{ url_for('checkout') }}" class="btn-primary">Proceed to Checkout</a>
+                </div>
+            </div>
+        {% else %}
+            <p>Your cart is empty. <a href="{{ url_for('products') }}">Browse products</a>.</p>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}
+

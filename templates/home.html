@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="hero">
+    <div class="container hero-inner">
+        <div class="hero-text">
+            <h1>Pure & Authentic Indian Spice Powders</h1>
+            <p>Crafted with care in India, SOURYA MASALA brings you rich, aromatic spice blends for every Indian kitchen.</p>
+            <div class="hero-actions">
+                <a href="{{ url_for('products') }}" class="btn-primary">Shop Products</a>
+                <a href="https://wa.me/917995274737?text=Hello%2C%20I%20want%20to%20order%20spice%20products%20from%20SOURYA%20MASALA." target="_blank" rel="noopener" class="btn-secondary">Order on WhatsApp</a>
+            </div>
+        </div>
+        <div class="hero-image">
+            <div class="hero-card">
+                <span class="badge">100% Quality</span>
+                <img src="{{ url_for('static', filename='images/chilli-powder.jpg') }}" alt="SOURYA Chilli Powder pack" style="width: 100%; max-width: 210px; display: block; margin: 1.4rem auto 1rem; filter: drop-shadow(0 22px 35px rgba(0,0,0,0.35));">
+                <h3>Signature Blends</h3>
+                <p>Chilli, Turmeric, Coriander, Sambar, Chicken Masala & Garam Masala.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="section-header">
+            <h2>Best Sellers</h2>
+            <p>Our most loved spice powders.</p>
+        </div>
+        <div class="product-grid">
+            {% for product in products %}
+                <article class="product-card">
+                    <a href="{{ url_for('product_detail', slug=product.slug) }}" class="product-image">
+                        <img src="{{ product.image or url_for('static', filename='images/placeholder.jpg') }}" alt="{{ product.name }}">
+                    </a>
+                    <div class="product-body">
+                        <h3><a href="{{ url_for('product_detail', slug=product.slug) }}">{{ product.name }}</a></h3>
+                        <p class="product-price">
+                            Price:
+                            <span class="product-price-value" data-base="{{ product.base_price }}">₹{{ product.base_price }}</span>
+                        </p>
+                        <form action="{{ url_for('add_to_cart') }}" method="post" class="product-form">
+                            <input type="hidden" name="product_id" value="{{ product.id }}">
+                            <input type="hidden" name="name" value="{{ product.name }}">
+                            <label class="weight-label">
+                                Size
+                                <select name="weight">
+                                    <option value="250g">250 g</option>
+                                    <option value="500g">500 g</option>
+                                    <option value="1kg">1 kg</option>
+                                </select>
+                            </label>
+                            <input type="hidden" name="price" value="{{ product.base_price }}">
+                            <div class="product-actions">
+                                <button type="submit" class="btn-outline small">Add to Cart</button>
+                                <a href="{{ url_for('checkout') }}" class="btn-primary small">Buy Now</a>
+                            </div>
+                        </form>
+                    </div>
+                </article>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+{% endblock %}
+

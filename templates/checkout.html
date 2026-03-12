@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="section">
+    <div class="container checkout-container">
+        <div class="checkout-main">
+            <h2>Checkout</h2>
+            <form method="post" class="checkout-form">
+                <label>
+                    Full Name
+                    <input type="text" name="full_name" required>
+                </label>
+                <label>
+                    Phone Number
+                    <input type="tel" name="phone" required>
+                </label>
+                <label>
+                    Address
+                    <textarea name="address" rows="4" required></textarea>
+                </label>
+                <fieldset class="payment-options">
+                    <legend>Payment Method</legend>
+                    <label>
+                        <input type="radio" name="payment_method" value="UPI" checked>
+                        UPI
+                    </label>
+                    <label>
+                        <input type="radio" name="payment_method" value="Cash on Delivery">
+                        Cash on Delivery
+                    </label>
+                </fieldset>
+                <button type="submit" class="btn-primary full">Place Order</button>
+            </form>
+        </div>
+        <aside class="checkout-summary">
+            <h3>Order Summary</h3>
+            {% for item in cart_items %}
+                <div class="summary-item">
+                    <div>
+                        <strong>{{ item.name }}</strong>
+                        <div class="meta">{{ item.weight }} × {{ item.quantity }}</div>
+                    </div>
+                    <div>₹{{ '%.2f'|format(item.price * item.quantity) }}</div>
+                </div>
+            {% endfor %}
+            <div class="summary-total">
+                <span>Total</span>
+                <strong>₹{{ '%.2f'|format(total) }}</strong>
+            </div>
+        </aside>
+    </div>
+</section>
+{% endblock %}
+

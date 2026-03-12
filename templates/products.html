@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="section">
+    <div class="container">
+        <div class="section-header">
+            <h2>Our Spice Powders</h2>
+            <p>Explore our complete range of SOURYA MASALA products.</p>
+        </div>
+
+        <div class="product-grid">
+            {% if products %}
+                {% for product in products %}
+                    <article class="product-card">
+                        <a href="{{ url_for('product_detail', slug=product.slug) }}" class="product-image">
+                            <img src="{{ product.image or url_for('static', filename='images/placeholder.jpg') }}" alt="{{ product.name }}">
+                        </a>
+                        <div class="product-body">
+                            <h3><a href="{{ url_for('product_detail', slug=product.slug) }}">{{ product.name }}</a></h3>
+                            <p class="product-price">
+                                Price:
+                                <span class="product-price-value" data-base="{{ product.base_price }}">₹{{ product.base_price }}</span>
+                            </p>
+                            <form action="{{ url_for('add_to_cart') }}" method="post" class="product-form">
+                                <input type="hidden" name="product_id" value="{{ product.id }}">
+                                <input type="hidden" name="name" value="{{ product.name }}">
+                                <label class="weight-label">
+                                    Weight
+                                    <select name="weight">
+                                        <option value="250g">250 g</option>
+                                        <option value="500g">500 g</option>
+                                        <option value="1kg">1 kg</option>
+                                    </select>
+                                </label>
+                                <input type="hidden" name="price" value="{{ product.base_price }}">
+                                <div class="product-actions">
+                                    <button type="submit" class="btn-outline small">Add to Cart</button>
+                                    <a href="{{ url_for('checkout') }}" class="btn-primary small">Buy Now</a>
+                                </div>
+                            </form>
+                        </div>
+                    </article>
+                {% endfor %}
+            {% else %}
+                <p>No products found for your search.</p>
+            {% endif %}
+        </div>
+    </div>
+</section>
+{% endblock %}
+

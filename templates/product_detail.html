@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="section">
+    <div class="container product-detail">
+        <div class="product-detail-image">
+            <img src="{{ product.image or url_for('static', filename='images/placeholder.jpg') }}" alt="{{ product.name }}">
+        </div>
+        <div class="product-detail-info">
+            <p class="product-detail-breadcrumb"><a href="{{ url_for('products') }}">Spices</a> • {{ product.name }}</p>
+            <h1>{{ product.name }}</h1>
+            <div class="product-detail-meta">
+                <div class="stars">★★★★★</div>
+                <span class="muted">Premium spice powder</span>
+            </div>
+            <div class="product-detail-price">
+                <span class="current">₹{{ '%.0f'|format(product.base_price * 1.8) }}</span>
+                <span class="mrp">MRP: <s>₹{{ '%.0f'|format(product.base_price * 2) }}</s></span>
+                <span class="off-tag">Save with SOURYA</span>
+            </div>
+
+            <form action="{{ url_for('add_to_cart') }}" method="post" class="product-detail-form">
+                <input type="hidden" name="product_id" value="{{ product.id }}">
+                <input type="hidden" name="name" value="{{ product.name }}">
+                <input type="hidden" name="price" id="detailBasePrice" value="{{ product.base_price }}">
+
+                <div class="detail-field">
+                    <label>Size:</label>
+                    <div class="pill-group" id="sizeSelector" data-base="{{ product.base_price }}">
+                        <button type="button" class="pill active" data-weight="250g" data-mult="1.0">250g</button>
+                        <button type="button" class="pill" data-weight="500g" data-mult="1.8">500g</button>
+                        <button type="button" class="pill" data-weight="1kg" data-mult="3.4">1kg</button>
+                    </div>
+                    <input type="hidden" name="weight" id="detailWeight" value="500g">
+                </div>
+
+                <div class="detail-field">
+                    <label>Quantity:</label>
+                    <div class="qty-control">
+                        <button type="button" class="qty-btn" id="qtyMinus">−</button>
+                        <input type="number" id="detailQty" value="1" min="1" readonly>
+                        <button type="button" class="qty-btn" id="qtyPlus">+</button>
+                    </div>
+                </div>
+
+                <p class="detail-total">
+                    Total: <strong id="detailTotal">₹{{ '%.0f'|format(product.base_price * 1.8) }}</strong>
+                </p>
+
+                <div class="detail-actions">
+                    <button type="submit" class="btn-primary">Add to Cart</button>
+                    <a href="{{ url_for('checkout') }}" class="btn-secondary">Buy It Now</a>
+                </div>
+            </form>
+
+            <p class="detail-note muted">
+                Rich, aromatic {{ product.name|lower }} made from carefully selected ingredients. Shipping calculated at checkout.
+            </p>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
